@@ -251,6 +251,336 @@ button {
 .pdf-nav-button:hover {
     opacity: 0.7;
 }
+
+
+/* ===== FOLIO VISUAL UPGRADE ===== */
+:root {
+  color-scheme: dark;
+  --bg: #101014;
+  --surface: #1a1921;
+  --surface-raised: #211f29;
+  --line: rgba(196, 181, 253, 0.13);
+  --muted: #92909d;
+  --accent: #a78bfa;
+  --accent-bright: #c4b5fd;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(124, 91, 190, 0.16), transparent 48%),
+    var(--bg);
+}
+
+.app {
+  width: 100%;
+  max-width: 900px;
+  padding: 30px 26px calc(116px + env(safe-area-inset-bottom));
+}
+
+header {
+  margin-bottom: 46px;
+}
+
+.logo {
+  font-size: 32px;
+  letter-spacing: -1.8px;
+}
+
+.profile {
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.profile:active {
+  transform: scale(0.92);
+}
+
+h1 {
+  font-size: clamp(27px, 5vw, 34px);
+  letter-spacing: -1.15px;
+}
+
+.subtitle {
+  line-height: 1.5;
+}
+
+.search {
+  min-height: 52px;
+  border-radius: 16px;
+  background: rgba(28, 26, 35, 0.88);
+  border-color: rgba(196, 181, 253, 0.12);
+  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.search:focus {
+  background: #201e29;
+  border-color: rgba(167, 139, 250, 0.7);
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.10);
+}
+
+.section-heading {
+  margin-bottom: 17px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  letter-spacing: -0.35px;
+}
+
+.section-heading button {
+  padding: 9px 12px;
+  margin: -9px -8px -9px 0;
+  border-radius: 10px;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.section-heading button:active {
+  background: rgba(167, 139, 250, 0.12);
+  transform: scale(0.96);
+}
+
+.book-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.book {
+  min-width: 0;
+  cursor: pointer;
+  transform: translateY(0);
+  animation: book-arrive 520ms cubic-bezier(.2,.75,.25,1) both;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.book:nth-child(2) { animation-delay: 45ms; }
+.book:nth-child(3) { animation-delay: 90ms; }
+.book:nth-child(4) { animation-delay: 135ms; }
+.book:nth-child(5) { animation-delay: 180ms; }
+.book:nth-child(6) { animation-delay: 225ms; }
+
+.book-placeholder {
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #41345e, #201b2d);
+  border: 1px solid rgba(196, 181, 253, 0.18);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.22);
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1),
+              border-color 260ms ease,
+              box-shadow 260ms ease;
+}
+
+.book-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 42%);
+  opacity: 0.65;
+}
+
+.book-placeholder img {
+  display: block;
+  transition: transform 350ms cubic-bezier(.2,.8,.2,1);
+}
+
+.book-title {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.book-progress {
+  line-height: 1.4;
+}
+
+.empty {
+  line-height: 1.6;
+}
+
+.bottom-nav {
+  z-index: 100;
+  padding: 12px 20px calc(13px + env(safe-area-inset-bottom));
+  background: rgba(22, 21, 28, 0.88);
+  border-top: 1px solid rgba(196, 181, 253, 0.12);
+  box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+.nav-item {
+  position: relative;
+  padding: 5px 18px 3px;
+  border-radius: 14px;
+  transition: color 220ms ease, transform 220ms ease, background 220ms ease;
+}
+
+.nav-item .symbol {
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+
+.nav-item.active {
+  color: var(--accent-bright);
+  background: rgba(167, 139, 250, 0.09);
+}
+
+.nav-item.active .symbol {
+  transform: translateY(-2px) scale(1.08);
+}
+
+button {
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.page.active {
+  animation: page-arrive 420ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+#pdfReader {
+  padding: max(14px, env(safe-area-inset-top)) 14px
+           max(18px, env(safe-area-inset-bottom)) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(124, 91, 190, 0.12), transparent 48%),
+    #111 !important;
+  overscroll-behavior: contain;
+}
+
+#pdfReader > div:first-child {
+  min-height: 48px;
+}
+
+#readerTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+}
+
+#pdfReader > div:nth-child(2) {
+  flex-wrap: wrap;
+  gap: 10px !important;
+}
+
+#pdfReader > div:nth-child(3) {
+  width: 100%;
+  flex: 1;
+  align-items: flex-start !important;
+  overflow: auto;
+  padding: 4px 0 20px;
+}
+
+#pdfCanvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  touch-action: pan-y;
+}
+
+.pdf-nav-button {
+  min-height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.pdf-nav-button:active {
+  background: rgba(167, 139, 250, 0.16);
+}
+
+@keyframes page-arrive {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes book-arrive {
+  from { opacity: 0; transform: translateY(13px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .book:hover {
+    transform: translateY(-4px);
+  }
+  .book:hover .book-placeholder {
+    border-color: rgba(196, 181, 253, 0.48);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32),
+                0 0 22px rgba(167, 139, 250, 0.10);
+  }
+  .book:hover .book-placeholder img {
+    transform: scale(1.035);
+  }
+  .section-heading button:hover {
+    background: rgba(167, 139, 250, 0.10);
+  }
+  .nav-item:hover {
+    color: #d8ccff;
+    background: rgba(167, 139, 250, 0.07);
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: max(22px, env(safe-area-inset-top)) 19px
+             calc(105px + env(safe-area-inset-bottom));
+  }
+  header {
+    margin-bottom: 38px;
+  }
+  .book-grid {
+    gap: 19px 13px;
+  }
+  .book-title {
+    font-size: 12px;
+  }
+  .bottom-nav {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  #pdfReader > div:nth-child(2) {
+    justify-content: space-between !important;
+  }
+  .pdf-nav-button {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .book-grid {
+    gap: 16px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 </style>
 </head>
 
@@ -348,48 +678,6 @@ button {
 </div>
 
 
-<!-- MUSIC -->
-<main id="music" class="page">
-  <h1>Your music.</h1>
-  <p class="subtitle">Your songs, your space.</p>
-
-  <input
-    class="search"
-    id="musicSearch"
-    placeholder="⌕  Search your music..."
-    oninput="displayMusic()"
-  />
-
-  <div class="section-heading">
-    <h2>Your songs</h2>
-    <button onclick="importMusic()">+ Import</button>
-  </div>
-
-  <input type="file" id="musicInput" multiple style="display:none" onchange="handleMusicImport(event)">
-
-  <div id="musicList" class="music-list"></div>
-
-  <div class="empty" id="emptyMusic">
-    Your music collection is empty.
-    <br><br>
-    Import some MP3s to get started.
-  </div>
-
-  <div class="music-card" id="musicPlayer" style="display:none; margin-top:25px">
-    <h3 id="nowPlaying">Nothing playing</h3>
-
-    <audio id="audioPlayer" controls style="width:100%; margin-top:12px"></audio>
-
-        <div style="display:flex; gap:10px; margin-top:15px">
-            <button id="shuffleButton" onclick="toggleShuffle()">⇄ Shuffle: Off</button>
-            <button id="repeatButton" onclick="toggleRepeat()">↻ Repeat: Off</button>
-        </div>
-    </div>
-</main>
-
-
-
-
 </div>
 
 <!-- BOTTOM NAVIGATION -->
@@ -397,11 +685,6 @@ button {
   <button class="nav-item active" onclick="showPage('library',this)">
     <span class="symbol">▤</span>
     Library
-  </button>
-
-  <button class="nav-item" onclick="showPage('music',this)">
-    <span class="symbol">♫</span>
-    Music
   </button>
 
 </nav>
@@ -412,7 +695,13 @@ function showPage(page, button) {
     p.classList.remove('active');
   });
 
-  document.getElementById(page).classList.add('active');
+  const selectedPage = document.getElementById(page);
+  selectedPage.classList.add('active');
+
+  // Restart the entrance animation each time a page is selected.
+  selectedPage.style.animation = 'none';
+  void selectedPage.offsetWidth;
+  selectedPage.style.animation = '';
 
   document.querySelectorAll('.nav-item').forEach(b => {
     b.classList.remove('active');
@@ -424,7 +713,6 @@ function showPage(page, button) {
 const dbRequest = indexedDB.open("FolioDB", 2);
 dbRequest.onsuccess = function() {
     displayBooks();
-    displayMusic();
 };
 dbRequest.onupgradeneeded = function(event) {
     const db = event.target.result;
@@ -433,9 +721,6 @@ dbRequest.onupgradeneeded = function(event) {
         db.createObjectStore("books", { keyPath: "id", autoIncrement: true });
     }
 
-    if (!db.objectStoreNames.contains("music")) {
-        db.createObjectStore("music", { keyPath: "id", autoIncrement: true });
-    }
 };
 
 
@@ -732,29 +1017,34 @@ async function openPDF(bookId) {
     };
 }
 
+
 async function renderPage(pageNumber) {
     if (!currentPDF) return;
 
     const page = await currentPDF.getPage(pageNumber);
-    const scale = 2;
-    const viewport = page.getViewport({ scale: scale });
 
     const canvas = document.getElementById("pdfCanvas");
     const context = canvas.getContext("2d");
 
+    const originalViewport = page.getViewport({ scale: 1 });
+
+    const container = canvas.parentElement;
+    const availableWidth = container.clientWidth;
+
+    const scale = Math.min(1.5, availableWidth / originalViewport.width);
+    const viewport = page.getViewport({ scale: scale });
+
     const outputScale = window.devicePixelRatio || 1;
 
-    canvas.width = viewport.width * outputScale;
-    canvas.height = viewport.height * outputScale;
+    canvas.width = Math.round(viewport.width * outputScale);
+    canvas.height = Math.round(viewport.height * outputScale);
 
     canvas.style.width = viewport.width + "px";
     canvas.style.height = "auto";
+    canvas.style.maxWidth = "100%";
+    canvas.style.display = "block";
 
-    context.setTransform(
-        outputScale, 0,
-        0, outputScale,
-        0, 0
-    );
+    context.setTransform(outputScale, 0, 0, outputScale, 0, 0);
 
     await page.render({
         canvasContext: context,
@@ -848,273 +1138,6 @@ function deleteBook(bookId) {
     };
 }
 
-
-let currentMusicURL = null;
-let mediaSessionSupported = 'mediaSession' in navigator;
-
-function importMusic() {
-    const input = document.getElementById("musicInput");
-    input.value = "";
-    input.click();
-}
-
-
-function handleMusicImport(event) {
-    const files = Array.from(event.target.files);
-
-    if (files.length === 0) return;
-
-    const audioFiles = files.filter(file =>
-        file.type.startsWith("audio/") ||
-        /\.(mp3|m4a|wav|aac|ogg|flac)$/i.test(file.name)
-    );
-
-    if (audioFiles.length === 0) {
-        alert("Please select a valid audio file.");
-        event.target.value = "";
-        return;
-    }
-
-    const db = dbRequest.result;
-    const transaction = db.transaction(["music"], "readwrite");
-    const store = transaction.objectStore("music");
-
-    audioFiles.forEach(file => {
-        store.add({
-            name: file.name,
-            data: file
-        });
-    });
-
-    transaction.oncomplete = function() {
-        event.target.value = "";
-        displayMusic();
-    };
-
-    transaction.onerror = function() {
-        alert("Couldn't import your music. Try again.");
-    };
-}
-
-
-function displayMusic() {
-    const db = dbRequest.result;
-    const transaction = db.transaction(["music"], "readonly");
-    const store = transaction.objectStore("music");
-    const request = store.getAll();
-
-    request.onsuccess = function() {
-        const songs = request.result;
-        musicSongs = songs;
-
-        const searchTerm = document.getElementById("musicSearch")
-            .value.toLowerCase().trim();
-
-        const matchingSongs = songs.filter(song =>
-            song.name.toLowerCase().includes(searchTerm)
-        );
-        const list = document.getElementById("musicList");
-        const empty = document.getElementById("emptyMusic");
-
-        list.innerHTML = "";
-
-        empty.style.display = matchingSongs.length === 0 ? "block" : "none";
-
-        
-    matchingSongs.forEach(song => {
-        const item = document.createElement("div");
-        item.className = "music-card";
-        item.style.marginBottom = "10px";
-        item.style.display = "flex";
-        item.style.alignItems = "center";
-        item.style.justifyContent = "space-between";
-
-        const button = document.createElement("button");
-        button.textContent = "▶  " + song.name;
-        button.style.background = "transparent";
-        button.style.color = "white";
-        button.style.border = "none";
-        button.style.padding = "10px";
-        button.style.cursor = "pointer";
-        button.style.textAlign = "left";
-        button.style.flex = "1";
-
-        button.onclick = function() {
-            playMusic(song.id);
-        };
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "✕";
-        deleteButton.style.background = "transparent";
-        deleteButton.style.color = "#aaa";
-        deleteButton.style.border = "none";
-        deleteButton.style.cursor = "pointer";
-        deleteButton.style.padding = "10px";
-
-        deleteButton.onclick = function() {
-            deleteSong(song.id);
-        };
-
-        item.appendChild(button);
-        item.appendChild(deleteButton);
-        list.appendChild(item);
-    });
-
-    };
-}
-
-function playMusic(songId, fromShuffle = false) {
-    const db = dbRequest.result;
-    const transaction = db.transaction(["music"], "readonly");
-    const store = transaction.objectStore("music");
-    const request = store.get(songId);
-
-    request.onsuccess = function() {
-        
-        const song = request.result;
-
-        if (!song) return;
-        currentSongId = song.id;
-        if (shuffleEnabled && !fromShuffle) {
-            shuffleQueue = musicSongs.filter(
-                s => s.id !== currentSongId
-            );
-
-            shuffleQueue.sort(() => Math.random() - 0.5);
-        }
-
-        const audio = document.getElementById("audioPlayer");
-
-        audio.onended = function() {
-            if (shuffleEnabled) {
-                if (shuffleQueue.length > 0) {
-                    const nextSong = shuffleQueue.shift();
-                    playMusic(nextSong.id, true);
-                }
-            }
-        };
-
-        if (currentMusicURL) {
-            URL.revokeObjectURL(currentMusicURL);
-        }
-
-        currentMusicURL = URL.createObjectURL(song.data);
-
-        audio.src = currentMusicURL;
-        document.getElementById("nowPlaying").textContent = song.name;
-        if (mediaSessionSupported) {
-            navigator.mediaSession.metadata = new MediaMetadata({
-                title: song.name,
-                artist: "Folio",
-                album: "Your Music"
-            });
-
-            navigator.mediaSession.setActionHandler("play", () => {
-                audio.play();
-            });
-
-            navigator.mediaSession.setActionHandler("pause", () => {
-                audio.pause();
-            });
-            navigator.mediaSession.setActionHandler("nexttrack", () => {
-                if (shuffleEnabled && shuffleQueue.length > 0) {
-                    const nextSong = shuffleQueue.shift();
-                    playMusic(nextSong.id, true);
-                } else if (!shuffleEnabled) {
-                    const currentIndex = musicSongs.findIndex(
-                        song => song.id === currentSongId
-                    );
-
-                    if (currentIndex !== -1 && currentIndex < musicSongs.length - 1) {
-                        playMusic(musicSongs[currentIndex + 1].id);
-                    }
-                }
-            });
-            navigator.mediaSession.setActionHandler("previoustrack", () => {
-                const currentIndex = musicSongs.findIndex(
-                    song => song.id === currentSongId
-                );
-
-                if (currentIndex > 0) {
-                    playMusic(musicSongs[currentIndex - 1].id);
-                }
-            });
-        }
-        document.getElementById("musicPlayer").style.display = "block";
-
-        audio.play();
-    };
-}
-
-
-let shuffleEnabled = false;
-let repeatEnabled = false;
-let musicSongs = [];
-let currentSongId = null;
-let shuffleQueue = [];
-
-function toggleShuffle() {
-    shuffleEnabled = !shuffleEnabled;
-
-    document.getElementById("shuffleButton").textContent =
-        shuffleEnabled ? "⇄ Shuffle: On" : "⇄ Shuffle: Off";
-
-    if (shuffleEnabled) {
-        // Put every song except the current one into the queue
-        shuffleQueue = musicSongs.filter(
-            song => song.id !== currentSongId
-        );
-
-        // Randomise the queue
-        shuffleQueue.sort(() => Math.random() - 0.5);
-    } else {
-        shuffleQueue = [];
-    }
-}
-
-function toggleRepeat() {
-    repeatEnabled = !repeatEnabled;
-
-    document.getElementById("repeatButton").textContent =
-        repeatEnabled ? "↻ Repeat: On" : "↻ Repeat: Off";
-
-    document.getElementById("audioPlayer").loop = repeatEnabled;
-}
-
-function deleteSong(songId) {
-    if (!confirm("Are you sure you want to delete this song?")) {
-        return;
-    }
-
-    const db = dbRequest.result;
-    const transaction = db.transaction(["music"], "readwrite");
-    const store = transaction.objectStore("music");
-
-    store.delete(songId);
-
-    transaction.oncomplete = function() {
-        if (currentSongId === songId) {
-            const audio = document.getElementById("audioPlayer");
-            audio.pause();
-            audio.removeAttribute("src");
-            audio.load();
-
-            document.getElementById("musicPlayer").style.display = "none";
-            document.getElementById("nowPlaying").textContent = "Nothing playing";
-
-            if (currentMusicURL) {
-                URL.revokeObjectURL(currentMusicURL);
-                currentMusicURL = null;
-            }
-
-            currentSongId = null;
-        }
-
-        shuffleQueue = shuffleQueue.filter(song => song.id !== songId);
-
-        displayMusic();
-    };
-}
 
 </script>
 
