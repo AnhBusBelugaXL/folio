@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "folio-v2";
+const CACHE_NAME = "folio-v3";
 
 const FILES_TO_CACHE = [
     "./",
@@ -35,20 +35,17 @@ self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
     event.respondWith(
-        caches.match(event.request).then(cachedResponse => {
-            if (cachedResponse) return cachedResponse;
-
-            return fetch(event.request).then(response => {
-                if (response && response.ok) {
-                    const copy = response.clone();
-
-                    caches.open(CACHE_NAME).then(cache => {
-                        cache.put(event.request, copy);
-                    });
-                }
-
-                return response;
-            }).catch(() => {
+        fetch(event.request).then(response => {
+            if (response && response.ok) {
+                const copy = response.clone();
+                caches.open(CACHE_NAME).then(cache => {
+                    cache.put(event.request, copy);
+                });
+            }
+            return response;
+        }).catch(() => {
+            return caches.match(event.request).then(cached => {
+                if (cached) return cached;
                 if (event.request.mode === "navigate") {
                     return caches.match("./index.html");
                 }
